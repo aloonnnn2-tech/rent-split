@@ -9,11 +9,11 @@ import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 // check, enforced in the API route handlers, not at the DB layer.
 export function createAdminClient() {
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const url = process.env.SUPABASE_URL;
 
   if (!url || !serviceRoleKey) {
     throw new Error(
-      "Missing Supabase credentials -- set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env.local."
+      "Missing Supabase credentials -- set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env.local."
     );
   }
 
